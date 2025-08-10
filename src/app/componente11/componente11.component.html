@@ -1,0 +1,32 @@
+<!-- {{formulario.value | json}} -->
+<!-- FORMULÁRIO -->
+<form [formGroup]="formulario">
+    <input type="text" class="form-control" formControlName="id"  readonly *ngIf="!btnCadastrar">
+    <input type="text"   class="form-control" formControlName="nome" placeholder="Nome">
+    <input type="number" class="form-control" formControlName="valor" placeholder="Valor">
+
+    <input type="button" class="btn btn-primary" value="Cadastrar" *ngIf="btnCadastrar" (click)="cadastrar()">
+    <input type="button" class="btn btn-primary" value="Alterar" *ngIf="!btnCadastrar" (click)="alterar()">
+    <input type="button" class="btn btn-primary" value="Remover" *ngIf="!btnCadastrar" (click)="remover()">
+</form>
+
+<!-- TABELA -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Valor</th>
+            <th>Selecionar</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let produto of produtos; let indice = index">
+            <td>{{indice + 1}}</td>
+            <td>{{produto.nome}}</td>
+            <td>{{produto.valor}}</td>
+            <td><div class="btn btn-primary" (click)="selecionarProduto(indice)">Selecionar</div></td>
+        </tr>
+    </tbody>
+</table>

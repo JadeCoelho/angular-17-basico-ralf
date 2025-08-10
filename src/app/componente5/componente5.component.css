@@ -1,0 +1,10 @@
+ul li{
+  width: fit-content;
+}
+.aprovado{
+  background-color: greenyellow;
+}
+
+.reprovado{
+  background-color: red;
+}

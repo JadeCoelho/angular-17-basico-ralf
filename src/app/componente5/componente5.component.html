@@ -1,0 +1,20 @@
+<ul>
+  <li *ngFor="let nome of nomes; index as i">{{i + 1}}º nome: {{nome}}</li>
+</ul>
+
+<div [ngSwitch]="linguagem">
+  <p *ngSwitchCase="'HTML'">Marcação</p>
+  <p *ngSwitchCase="'CSS'">Estilo</p>
+  <p *ngSwitchCase="'PHP'">Programação</p>
+  <p *ngSwitchDefault>Indefinido</p>
+</div>
+
+<p [ngStyle]="{'color': condicao ? 'green' : 'orange'}">Aula de ngStyle</p>
+
+<ul>
+  <li *ngFor="let l of lista" [ngStyle]="{'color': l == 'Aprovado' ? 'green': 'red'}">{{l}}</li>
+</ul>
+
+<ul>
+  <li *ngFor="let l of lista" [ngClass]="l == 'Aprovado' ? 'aprovado' : 'reprovado'">{{l}}</li>
+</ul>

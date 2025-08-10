@@ -1,0 +1,91 @@
+<form [formGroup]="formulario">
+  <input
+    type="text"
+    class="form-control"
+    formControlName="nome"
+    placeholder="Nome"
+  />
+  @if (formulario.get('nome').hasError('required') &&
+  formulario.get('nome').touched) {
+  <p class="alert alert-warning">O campo nome é obrigatório.</p>
+  } @if (formulario.get('nome').hasError('minlength') &&
+  formulario.get('nome').touched) {
+  <p class="alert alert-warning">
+    O campo nome deve possuir pelo menos 3 caracteres.
+  </p>
+  }
+  <input
+    type="number"
+    class="form-control"
+    formControlName="idade"
+    placeholder="Idade"
+  />
+  @if (formulario.get('idade').hasError('required') &&
+  formulario.get('idade').touched) {
+  <p class="alert alert-warning">O campo idade é obrigatório.</p>
+  } @if (formulario.get('idade').hasError('min') &&
+  formulario.get('idade').touched) {
+  <p class="alert alert-warning">
+    O campo idade não aceita valor inferior a 0.
+  </p>
+  } @if (formulario.get('idade').hasError('max') &&
+  formulario.get('idade').touched) {
+  <p class="alert alert-warning">
+    O campo idade não aceita valor superior a 120
+  </p>
+  }
+
+  <input
+    type="text"
+    class="form-control"
+    formControlName="cidade"
+    placeholder="Cidade"
+  />
+  @if (formulario.get('cidade').hasError('required') &&
+  formulario.get('cidade').touched) {
+  <p class="alert alert-warning">O campo cidade é obrigatório.</p>
+  } @if (formulario.get('cidade').hasError('minlength') &&
+  formulario.get('cidade').touched) {
+  <p class="alert alert-warning">
+    O campo cidade deve possuir pelo menos 3 caracteres.
+  </p>
+  } @if (btnCadastrar) {
+
+  <input
+    type="button"
+    class="btn btn-primary"
+    value="Cadastrar"
+    (click)="cadastrarPessoa()"
+    [disabled]="formulario.invalid"
+  />
+  } @else {
+  <input
+    type="button"
+    class="btn btn-primary"
+    value="Alterar"
+    (click)="alterarPessoa()"
+    [disabled]="formulario.invalid"
+  />
+  <input type="button" class="btn btn-primary" value="Excluir" (click)="excluirPessoa()" />
+  <input type="button" class="btn btn-primary" value="Cancelar" (click)="cancelar()" />
+  }
+</form>
+
+<table class="table">
+  <thead>
+    <th>#</th>
+    <th>Nome</th>
+    <th>Idade</th>
+    <th>Cidade</th>
+    <th>Selecionar</th>
+  </thead>
+  <tbody>
+    <tr *ngFor="let pessoa of pessoas; index as indice">
+      <td>{{ indice }}</td>
+      <td>{{ pessoa.nome }}</td>
+      <td>{{ pessoa.idade }}</td>
+      <td>{{ pessoa.cidade }}</td>
+      <td><button class="btn btn-primary" (click)="selecionarPessoa(indice)">Selecionar</button></td>
+    </tr>
+  </tbody>
+</table>
